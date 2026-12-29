@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amalia Zamfir</title>
+<link rel="icon" type="image/x-icon" href="images/favicon.png">
+<link href="https://fonts.cdnfonts.com/css/quill-ink-handy" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+
+</head>
+<body>
+<nav>
+<a href="#home">Home</a><a href="#gallery">Gallery</a><a href="#about">About</a>
+<a href="https://instagram.com/amazmfr" target="_blank" rel="noopener" aria-label="Instagram">
+  <i class="fa-brands fa-instagram"></i>
+</a>
+</nav>
+<main>
+<h1 id="title">Gallery</h1>
+<section id="gallery">
+<div class="filters">
+<button data-f="all" aria-pressed="true">All</button><button data-f="Sculpture" aria-pressed="false">Sculpture</button><button data-f="Drawing" aria-pressed="false">Drawing</button>
+</div>
+<div class="grid"></div>
+</section>
+<section id="home" hidden><img src="images/cover.png" alt="image"></section>
+<section id="about" class="text" hidden> <img src="images/me.png" class="about-image"> <p>Amalia Zamfir (b. 1999, Romania) is a figurative representational sculptor and draftsperson based in Toronto, Canada. Amalia studied at the Lyme Academy of Fine Arts in Connecticut where she organized and exhibited in "Terra Anima", a terracotta sculpture group show. Whether working in clay or graphite, she seeks to explore emotional storytelling through gesture, and the fleeting moments that make a figure feel alive. </p></section>
+<section id="contact" class="text" hidden>
+  <form>
+<input placeholder="Amalia Zamfir" aria-label="Your name" required>
+<input type="email" placeholder="Your email" aria-label="Your email" required>
+<textarea rows="5" placeholder="Your message" aria-label="Your message" required></textarea>
+<button class="send">Send message</button>
+<p role="status"></p>
+</form>
+</section>
+</main>
+<footer></footer>
+<dialog></dialog>
+<script>
+
+const art=[
+ {src:"images/angels.png", type:"Sculpture",h:280,caption:"Waltz · Terracotta, 2026"},
+  {src:"images/shay.jpg",type:"Drawing",h:225,caption:"Portrait of Shay · Graphite on paper, 2026"},
+ {src:"images/sally1.jpg", type:"Sculpture",h:490,caption:"Inverno Rosso · Terracotta, 2025"},
+ {src:"images/quantum1.jpg", type:"Sculpture",h:280,caption:"Quantum Entanglement · Terracotta, 2025"},
+ {src:"images/trois.jpg", type:"Sculpture",h:400,caption:"In line · Terracotta, 2025"},
+ {src:"images/ava.png",type:"Drawing",h:225,caption:"Ava · Graphite on paper, 2026"},
+ {src:"images/mary.png",type:"Drawing",h:400,caption:"Can't stop thinking about it · Graphite on paper, 2025"},
+  {src:"images/john.jpg", type:"Drawing",h:300,caption:"Portrait of John · Charcoal on newsprint, 2026"},
+
+ {src:"images/john.png", type:"Sculpture",h:220,caption:"Portrait of John · Clay, 2026"},
+  {src:"images/sierra.png", type:"Drawing",h:300,caption:"Sierra · Graphite on paper, 2026"},
+ {src:"images/aries.png", type:"Sculpture",h:300,caption:"Aries · Terracotta, 2026"},
+ {src:"images/fiorire.png", type:"Sculpture",h:300,caption:"Fiorire · Terracotta, 2026"},
+ {src:"images/sun.png", type:"Sculpture",h:300,caption:"Sun, moon, stars · Terracotta, 2026"},
+ {src:"images/lovers.jpg", type:"Sculpture",h:300,caption:"Show me · Terracotta, 2026"},
+ {src:"images/matryoshka.png", type:"Sculpture",h:300,caption:"Matryoshka · Bronze, 2025"},
+   {src:"images/transient.jpg", type:"Drawing",h:300,caption:"Transient · Conte on paper, 2025"},
+
+  {src:"images/roots.png", type:"Sculpture",h:520,caption:"Roots · Terracotta, 2025"},
+ {src:"images/scott.jpg", type:"Drawing",h:300,caption:"Portrait of Scott · Graphite on paper, 2026"},
+ {src:"images/selfportrait.jpg", type:"Drawing",h:300,caption:"Self-portrait · Graphite on paper, 2026"},
+ {src:"images/farewell.jpg", type:"Drawing",h:300,caption:"Farewell · Graphite on paper, 2026"},
+ {src:"images/anguish.png", type:"Drawing",h:300,caption:"Agony · Charcoal on newsprint, 2026"},
+ {src:"images/nathan.jpg", type:"Drawing",h:300,caption:"Portrait of Nathan · Graphite on paper, 2025"},
+ {src:"images/noahdrawing.jpg", type:"Drawing",h:300,caption:"Portrait of Noah · Graphite on paper, 2026"},
+{src:"images/vis1.jpg",type:"Sculpture",h:360,caption:"Self-portrait in clay · Clay, 2025"},
+ {src:"images/pureheart.png", type:"Drawing",h:320,caption:"Pure heart · Graphite and colour pencil on paper, 2026"},
+
+
+
+
+];
+const colors=[["#d7263d","#24198a","#f4b400"],["#2f7d4a","#b5d99c","#e8a13a"],["#3b1f2b","#c8553d","#e9c46a"],["#2b2fd1","#e0218a","#22c55e"]];
+function placeholder(a,i){
+ const [x,y,z]=colors[i%4],h=a.h;
+ return `<svg viewBox="0 0 360 ${h}" role="img" aria-label="Placeholder artwork ${i+1}"><rect x="24" y="24" width="312" height="${h-48}" fill="${y}"/><circle cx="${110+i%3*60}" cy="${h*.4}" r="${h*.2}" fill="${x}"/><path d="M24 ${h*.75}Q130 ${h*.45} 210 ${h*.7}T336 ${h*.6}V${h-24}H24Z" fill="${z}"/></svg>`;
+}
+const grid=document.querySelector(".grid"),box=document.querySelector("dialog");
+art.forEach((a,i)=>{
+ const b=document.createElement("button");
+ b.className="piece";b.dataset.type=a.type;
+ b.innerHTML=a.src?`<img src="${a.src}" alt="${a.alt||"Artwork "+(i+1)}">`:placeholder(a,i);
+ b.onclick=()=>{
+  box.innerHTML="<figure>"+b.innerHTML+"<figcaption></figcaption></figure>";
+  box.querySelector("figcaption").textContent=a.caption||"";
+  box.showModal();
+ };
+ grid.append(b);
+});
+box.onclick=()=>box.close();
+document.querySelectorAll("[data-f]").forEach(f=>f.onclick=()=>{
+ document.querySelectorAll("[data-f]").forEach(o=>o.setAttribute("aria-pressed",o===f));
+ grid.querySelectorAll(".piece").forEach(p=>p.hidden=f.dataset.f!=="all"&&p.dataset.type!==f.dataset.f);
+});
+document.querySelector("form").onsubmit=e=>{
+ e.preventDefault();
+ e.target.querySelector("[role=status]").textContent="This form isn’t connected yet, so your message was not sent.";
+};
+function route(){
+ const id=["gallery","about","contact"].includes(location.hash.slice(1))?location.hash.slice(1):"home";
+ document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id);
+ document.body.dataset.page=id;
+ document.getElementById("title").hidden=id==="home";
+ document.getElementById("title").textContent=id[0].toUpperCase()+id.slice(1);
+ document.querySelectorAll("nav a").forEach(a=>a.hash==="#"+id?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
